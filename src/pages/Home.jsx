@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import UFO from '../components/UFO'
+import { config } from '../siteConfig'
 
 function FeatureCard({ icon, title, desc, neonClass, borderClass }) {
   return (
@@ -54,10 +55,9 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          ★ ★ ★ &nbsp; WELCOME TO THE GALAXY &nbsp; ★ ★ ★
+          {config.heroLabel}
         </motion.p>
 
-        {/* Big titles beam in from opposite sides */}
         <div style={{ position: 'relative', zIndex: 1 }}>
           <motion.h1
             className="neon-green"
@@ -66,7 +66,7 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.4 }}
           >
-            COSMIC
+            {config.nameWord1}
           </motion.h1>
           <motion.h1
             className="neon-purple"
@@ -75,7 +75,7 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.55 }}
           >
-            BEAN
+            {config.nameWord2}
           </motion.h1>
         </div>
 
@@ -86,7 +86,7 @@ export default function Home() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.9 }}
         >
-          COFFEE · JAPANESE SNACKS · OTHERWORLDLY VIBES
+          {config.heroServices}
         </motion.p>
 
         <motion.p
@@ -96,7 +96,7 @@ export default function Home() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.05 }}
         >
-          EST. IN A GALAXY FAR, FAR AWAY
+          {config.heroSub}
         </motion.p>
 
         <motion.div
@@ -105,8 +105,9 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 1.2 }}
         >
-          <Link to="/menu" className="btn-neon-green">VIEW MENU</Link>
-          <Link to="/order" className="btn-neon-purple">ORDER NOW</Link>
+          {config.heroCTAs.map(({ label, to, style }) => (
+            <Link key={to} to={to} className={style}>{label}</Link>
+          ))}
         </motion.div>
 
         {/* Floating decorations */}
@@ -148,10 +149,9 @@ export default function Home() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ staggerChildren: 0.12 }}
         >
-          <FeatureCard icon="☕" title="COSMIC BREWS"   desc="Hand-crafted coffees, lattes, and cold brews from across the universe. Each sip takes you somewhere new." neonClass="neon-green"  borderClass="border-neon-green" />
-          <FeatureCard icon="🍡" title="SPACE SNACKS"   desc="Japanese treats, mochi, pocky, taiyaki, and intergalactic bites imported from distant star systems."    neonClass="neon-purple" borderClass="border-neon-purple" />
-          <FeatureCard icon="👾" title="ARCADE VIBES"   desc="Classic arcade machines, neon lights, retro sounds, and comic panels covering every wall."               neonClass="neon-blue"   borderClass="border-neon-blue" />
-          <FeatureCard icon="👽" title="ALIEN APPROVED" desc="Even the Martian ambassador himself stops by for a Nebula Mocha. Ack ack ack — that means delicious."    neonClass="neon-red"    borderClass="border-neon-red" />
+          {config.features.map(f => (
+            <FeatureCard key={f.title} {...f} />
+          ))}
         </motion.div>
       </section>
 
@@ -166,14 +166,15 @@ export default function Home() {
         transition={{ duration: 0.6 }}
       >
         <p className="font-pixel" style={{ fontSize: '0.55rem', color: '#666', letterSpacing: '0.15em', marginBottom: 16 }}>
-          READY FOR LIFTOFF?
+          {config.ctaEyebrow}
         </p>
         <h2 className="neon-green" style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(1.5rem, 4vw, 2.5rem)', fontWeight: 700, marginBottom: 32 }}>
-          Come Find Your New Favorite Drink
+          {config.ctaHeading}
         </h2>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/location" className="btn-neon-blue">FIND US</Link>
-          <Link to="/gallery" className="btn-neon-red">SEE INSIDE</Link>
+          {config.ctaButtons.map(({ label, to, style }) => (
+            <Link key={to} to={to} className={style}>{label}</Link>
+          ))}
         </div>
       </motion.section>
     </div>

@@ -1,14 +1,6 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-
-const LINKS = [
-  { to: '/',         label: 'HOME' },
-  { to: '/menu',     label: 'MENU' },
-  { to: '/order',    label: 'ORDER' },
-  { to: '/gallery',  label: 'GALLERY' },
-  { to: '/reviews',  label: 'REVIEWS' },
-  { to: '/location', label: 'LOCATION' },
-]
+import { config } from '../siteConfig'
 
 const DOT_COLORS = ['#39ff14', '#bf00ff', '#ff0033', '#00bfff']
 
@@ -49,28 +41,18 @@ export default function Navbar() {
     >
       <MarqueeLights />
 
-      <nav
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '10px 24px',
-        }}
-      >
+      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 24px' }}>
         {/* Logo */}
         <NavLink to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: '1.6rem' }}>👽</span>
-          <span
-            className="neon-green font-pixel"
-            style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}
-          >
-            COSMIC BEAN
+          <span style={{ fontSize: '1.6rem' }}>{config.logo}</span>
+          <span className="neon-green font-pixel" style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}>
+            {config.nameWord1} {config.nameWord2}
           </span>
         </NavLink>
 
         {/* Desktop links */}
         <div style={{ display: 'flex', gap: 28, alignItems: 'center' }} className="hidden-mobile">
-          {LINKS.map(({ to, label }) => (
+          {config.nav.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
@@ -93,13 +75,7 @@ export default function Navbar() {
         <button
           onClick={() => setOpen(!open)}
           className="neon-green font-pixel show-mobile"
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            fontSize: '1rem',
-            display: 'none',
-          }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', display: 'none' }}
         >
           {open ? '✕' : '☰'}
         </button>
@@ -107,17 +83,8 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {open && (
-        <div
-          style={{
-            background: 'rgba(4,0,22,0.97)',
-            padding: '16px 24px 20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 20,
-            borderTop: '1px solid rgba(57,255,20,0.2)',
-          }}
-        >
-          {LINKS.map(({ to, label }) => (
+        <div style={{ background: 'rgba(4,0,22,0.97)', padding: '16px 24px 20px', display: 'flex', flexDirection: 'column', gap: 20, borderTop: '1px solid rgba(57,255,20,0.2)' }}>
+          {config.nav.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
